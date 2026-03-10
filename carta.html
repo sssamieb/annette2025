@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
+        <title>hbd</title>
+        <style>
+            body, html {
+                margin: 0;
+                padding: 0;
+                height: 100%;
+                overflow: hidden;
+                background-color: #c9dfff; /* Para bordes si el video no cubre toda la pantalla */
+            }
+            
+            .video-container {
+                position: relative;
+                width: 100%;
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            video {
+                max-width: 100%;
+                max-height: 100vh;
+                width: auto;
+                height: auto;
+                object-fit: contain; /* Mantiene la relación de aspecto */
+            }
+
+            /* Para orientación horizontal (pantallas anchas) */
+            @media (orientation: landscape) {
+                video {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+
+            /* Para orientación vertical (móviles) */
+            @media (orientation: portrait) {
+                video {
+                    width: auto;
+                    height: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="video-container">
+            <video autoplay muted loop>
+                <source src="video.mp4" type="video/mp4">
+        </div>
+    </body>
+</html>

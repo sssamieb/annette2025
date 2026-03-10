@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
+  <title>Puffle</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    svg {
+      width: 300px;
+      height: 300px;
+    }
+    path {
+      fill: none;
+      stroke: black;
+      stroke-width: 0.2;
+    }
+    .filled {
+      fill: white;
+      stroke: rgba(0,0,0,0.3); /* Borde más suave */
+    }
+    .hidden {
+      opacity: 0;
+    }
+    .corrector {
+      fill: white;
+      stroke: white; /* Para que no se note el borde */
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg">
+    <!-- Primera fase: cuerpo y cabello -->
+    <g class="phase-1">
+      <path class="body" d="M 5.951 1.291 C 7.439 5.151 6.418 8.165 -0.053 8.113 C -6.314 8.194 -8.014 5.33 -6.054 1.335 Z" />
+      <path class="hair" d="M -5.841 1.334 C -6.77 2.706 -8.364 3.048 -8.606 2.205 C -8.861 1.064 -7.438 -0.011 -5.604 -0.365 C -8.533 0.234 -10.419 1.251 -10.419 -0.012 C -10.333 -1.504 -7.473 -2.155 -4.879 -1.976 C -7.48 -2.254 -8.962 -2.097 -8.892 -3.125 C -8.499 -5.253 -2.621 -4.538 -1.803 -2.225 C -2.305 -3.7 -4.699 -4.754 -3.721 -5.976 C -1.957 -6.532 -0.044 -3.322 -0.001 -2.732 C 0.229 -4.254 2.652 -6.966 4.077 -5.988 C 4.526 -5.304 2.434 -3.392 2.129 -2.502 C 4.368 -5.65 8.924 -4.614 9.143 -3.617 C 9.327 -1.997 5.363 -2.865 4.43 -2.075 C 6.296 -3.046 11.338 -0.701 10.649 0.677 C 10.304 1.481 6.814 0.099 5.309 -0.571 C 6.343 -0.152 9.31 0.929 8.862 2.491 C 8.346 3.334 6.407 2.301 5.581 1.293"/>
+    </g>
+    <rect class="corrector" x="-6" y="1" width="12" height="0.001" fill="white"/>
+    <!-- Segunda fase: detalles (inicialmente ocultos) -->
+    <g class="phase-2 hidden">
+      <g class="eye-shape">
+        <path d="M -0.006 0.549 C -0.689 -1.723 -4.261 -1.491 -5.702 2.381 C -6.979 5.337 -1.136 8.217 -0.005 3.986 
+                 C 1.165 8.434 6.617 5.208 5.689 2.566 C 4.749 -0.345 1.909 -2.439 0.005 0.538 Z"/>
+      </g>
+      <g class="eye-left">
+        <path d="M -1.004 1.607 C -2.087 1.699 -2.02 4.156 -1.02 4.168 C 0.008 4.083 -0.028 1.674 -1.004 1.607 Z"/>
+      </g>
+      <g class="eye-left-glow-top">
+        <path d="M -1.009 1.743 C -1.464 1.739 -1.606 2.564 -1.011 2.572 C -0.399 2.563 -0.489 1.707 -1.009 1.743 Z"/>
+      </g>
+      <g class="eye-left-glow-bottom">
+        <path d="M -1.266 2.588 C -1.856 2.721 -1.812 3.854 -1.166 3.794 C -0.449 3.735 -0.652 2.543 -1.266 2.588 Z"/>
+      </g>
+      <g class="eye-right">
+        <path d="M 0.996 1.607 C -0.087 1.699 -0.02 4.156 0.98 4.168 C 2.008 4.083 1.972 1.674 0.996 1.607 Z"/>
+      </g>
+      <g class="eye-right-glow-top">
+        <path d="M 0.991 1.743 C 0.536 1.739 0.394 2.564 0.989 2.572 C 1.601 2.563 1.511 1.707 0.991 1.743 Z"/>
+      </g>
+      <g class="eye-right-glow-bottom">
+        <path d="M 0.724 2.584 C 0.144 2.721 0.188 3.854 0.834 3.794 C 1.551 3.735 1.348 2.543 0.724 2.584 Z"/>
+      </g>
+      <g class="hair-detail">
+        <path d="M -0.002 -2.749 C -0.083 -3.895 -0.288 -4.516 -0.899 -5.513 
+                 C 0.109 -4.29 -0.089 -3.639 0 -2.748 
+                 C -0.043 -3.471 -0.223 -4.344 0.491 -5.254 
+                 C -0.029 -4.395 -0.002 -3.555 0 -2.749 Z"/>
+      </g>
+      <g class="mouth">
+        <path d="M -0.523 6.219 C -0.436 6.439 -0.335 6.563 0 6.583 
+                 C 0.361 6.593 0.468 6.312 0.493 6.21 Z"/>
+      </g>
+    </g>
+  </svg>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+  <script>
+    // Primera fase: animar cuerpo y cabello
+    const phase1Paths = document.querySelectorAll('.phase-1 path');
+    const svgPuffle = document.querySelector('svg'); // Seleccionamos el SVG completo
+    
+    // Agregar el event listener para redirección
+    svgPuffle.addEventListener('click', function() {
+        window.location.href = 'carta.html'; // Cambia esto por tu archivo destino
+    });
+    
+    // Hacer el cursor pointer para indicar que es clickeable
+    svgPuffle.style.cursor = 'pointer';
+    
+    phase1Paths.forEach((path, index) => {
+      const length = path.getTotalLength();
+      
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+      
+      anime({
+        targets: path,
+        strokeDashoffset: [length, 0],
+        easing: 'easeInOutCubic',
+        duration: 1000,
+        delay: index * 200,
+        complete: function() {
+          path.classList.add('filled');
+          
+          if(index === phase1Paths.length - 1) {
+            startSecondPhase();
+          }
+        }
+      });
+    });
+
+    // Segunda fase: mostrar detalles
+    function startSecondPhase() {
+      const phase2 = document.querySelector('.phase-2');
+      const phase2Paths = phase2.querySelectorAll('path');
+      
+      phase2.classList.remove('hidden');
+      
+      phase2Paths.forEach((path, index) => {
+        const length = path.getTotalLength();
+        
+        path.style.strokeDasharray = length;
+        path.style.strokeDashoffset = length;
+        
+        anime({
+          targets: path,
+          strokeDashoffset: [length, 0],
+          easing: 'easeInOutCubic',
+          duration: 800,
+          delay: index * 100,
+          complete: function() {
+            if(path.closest('.eye-left') || path.closest('.eye-right')) {
+              path.style.fill = 'black';
+              path.style.stroke = 'none';
+            }
+            if(path.closest('.eye-left-glow-top') || path.closest('.eye-left-glow-bottom') || 
+               path.closest('.eye-right-glow-top') || path.closest('.eye-right-glow-bottom')) {
+              path.style.fill = 'white';
+              path.style.stroke = 'none';
+            }
+          }
+        });
+      });
+    }
+</script>
+</body>
+</html>
